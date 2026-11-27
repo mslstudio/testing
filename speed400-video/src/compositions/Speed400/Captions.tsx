@@ -37,7 +37,8 @@ export const Captions: React.FC<{ phrases: Phrase[] }> = ({ phrases }) => {
             }}
           >
             {words.map((w, k) => {
-              const p = ease.out(clamp((T - ph.start - k * gap) / WORD_IN));
+              const at = ph.words?.[k] ?? ph.start + k * gap;
+              const p = ease.out(clamp((T - at) / WORD_IN));
               return (
                 <span
                   key={k}

@@ -21,7 +21,7 @@ export const tacho: SceneFn = (t, d, labels) => {
   // red-line band
   P.push(arc([0, 0, 0], 0.6, X, Y, angle(8.5), angle(10), 20, { w: 5, a: 0.9 }));
   const val =
-    8 * ease.outBack(range(t, 0.25, 1.35), 2.2) + (t > 1.35 ? 0.06 * Math.sin(t * 38) : 0);
+    8 * ease.outBack(range(t, 0.45, 1.65), 2.2) + (t > 1.65 ? 0.06 * Math.sin(t * 38) : 0);
   // glowing progress arc
   if (val > 0.02) P.push(arc([0, 0, 0], 0.66, X, Y, angle(0), angle(Math.min(10, val)), 60, { w: 3.5 }));
   // needle
@@ -29,7 +29,7 @@ export const tacho: SceneFn = (t, d, labels) => {
 
   const L: Label[] = [];
   for (let v = 0; v <= 10; v++) L.push({ p: at(v, 0.43), text: String(v), size: 30, a: 0.75 });
-  L.push({ p: [0, -0.22, 0], text: labels.power, size: 54, weight: 600, a: ease.out(range(t, 0.95, 1.3)) });
+  L.push({ p: [0, -0.22, 0], text: labels.power, size: 54, weight: 600, a: ease.out(range(t, 0.15, 0.5)) });
   L.push({ p: [0, 0.22, 0], text: labels.rpmUnit, size: 22, a: 0.55 });
 
   return [

@@ -7,19 +7,19 @@ import { BIKE_HEADLIGHT, bikeModel } from './bikeModel';
 import type { SceneFn } from './types';
 
 export const finale: SceneFn = (t) => {
-  const swing = ease.inOut(range(t, 3.3, 5.0));
+  const swing = ease.inOut(range(t, 2.3, 3.9));
   const bikeCam = cam({
-    yaw: lerp(18 + 16 * ease.out(range(t, 0, 3.3)), 90, swing),
+    yaw: lerp(18 + 16 * ease.out(range(t, 0, 2.3)), 90, swing),
     pitch: lerp(9, 2, swing),
     scale: lerp(0.84, 2.4, swing),
     y: 0.02 * (1 - swing),
     target: BIKE_HEADLIGHT,
     tb: swing,
   });
-  const fadeBike = 1 - range(t, 4.9, 5.5);
+  const fadeBike = 1 - range(t, 3.8, 4.4);
 
   // Light burst on "Big character."
-  const burst = range(t, 1.4, 2.6);
+  const burst = range(t, 1.25, 2.4);
   const hp = project(BIKE_HEADLIGHT, bikeCam);
   const hc = unproject(hp[0], hp[1]);
   const rays: Poly[] = [];
@@ -41,13 +41,13 @@ export const finale: SceneFn = (t) => {
 
   // Headlight rings collapse into the dot, with two orbit echoes
   const end: Poly[] = [];
-  const collapse = ease.inOut(range(t, 5.1, 6.3));
-  const ringsA = range(t, 4.8, 5.2) * (1 - range(t, 6.1, 6.5));
+  const collapse = ease.inOut(range(t, 4.0, 5.2));
+  const ringsA = range(t, 3.7, 4.1) * (1 - range(t, 5.0, 5.4));
   if (ringsA > 0) {
     const R = lerp(0.2, 0.03, collapse);
     end.push(circle([0, 0, 0], R, X, Y, 64, { a: ringsA, w: 3 }));
     end.push(circle([0, 0, 0], R * 0.73, X, Y, 56, { a: ringsA * 0.8 }));
-    const orb = range(t, 5.4, 6.8);
+    const orb = range(t, 4.3, 5.7);
     for (const [i, tilt] of [[0, 0.35], [1, -0.5]] as const) {
       const rr = lerp(0.42, 0.3, orb);
       const pts = [] as [number, number, number][];
@@ -57,13 +57,13 @@ export const finale: SceneFn = (t) => {
         const y = Math.sin(a) * rr * 0.92;
         pts.push([x * Math.cos(tilt) - y * Math.sin(tilt) + (i ? 0.03 : -0.02), x * Math.sin(tilt) + y * Math.cos(tilt), 0]);
       }
-      end.push({ pts, closed: true, a: 0.45 * range(t, 5.3, 5.8) * (1 - range(t, 6.7, 7.0)), w: 2 });
+      end.push({ pts, closed: true, a: 0.45 * range(t, 4.2, 4.7) * (1 - range(t, 5.6, 5.9)), w: 2 });
     }
   }
 
   return [
-    { polys: bikeModel(0.3), cam: bikeCam, a: fadeBike, draw: ease.inOut(range(t, 0, 1.4)), hero: t < 5.2 ? BIKE_HEADLIGHT : undefined },
+    { polys: bikeModel(0.3), cam: bikeCam, a: fadeBike, draw: ease.inOut(range(t, 0, 1.4)), hero: t < 4.1 ? BIKE_HEADLIGHT : undefined },
     { polys: rays, cam: cam() },
-    { polys: end, cam: cam(), hero: t >= 5.2 ? [0, 0, 0] : undefined },
+    { polys: end, cam: cam(), hero: t >= 4.1 ? [0, 0, 0] : undefined },
   ];
 };

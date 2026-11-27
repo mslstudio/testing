@@ -2,7 +2,7 @@
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 export const FPS = 30;
-export const TOTAL_SECONDS = 38;
+export const TOTAL_SECONDS = 39;
 
 // Stage: where the wireframe "world" sits on the 9:16 canvas
 export const UNIT = 400; // px per world unit at depth 0

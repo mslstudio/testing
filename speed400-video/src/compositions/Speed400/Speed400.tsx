@@ -41,7 +41,9 @@ export const Speed400: React.FC<ScriptProps> = (props) => {
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <canvas ref={canvas} width={WIDTH} height={HEIGHT} style={{ position: 'absolute', inset: 0 }} />
       <Captions phrases={props.captions} />
-      <Audio src={staticFile('audio/soundtrack.wav')} />
+      <Audio src={staticFile(props.audio.voiceover)} />
+      <Audio src={staticFile(props.audio.music)} />
+      <Audio src={staticFile(props.audio.sfx)} volume={0.55} />
     </AbsoluteFill>
   );
 };
